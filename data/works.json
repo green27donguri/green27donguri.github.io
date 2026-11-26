@@ -43,6 +43,24 @@
   ],
   "pr": [
     {
+      "title": "AIで作った1曲から、冬のイルミネーションMVへ｜Renoise MCP",
+      "description": "Renoise MCPで作ったオリジナル曲から、犬とどんぐりの冬のMVを制作した体験レポート。",
+      "body": "曲を8つの場面に分け、参照画像と曲の一部を手本に動画を生成。雪の街と森の舞台をつなぐ約89秒のMVにまとめました。",
+      "url": "https://note.com/green_donguri/n/ncd8389bd89cf",
+      "image": "https://assets.st-note.com/production/uploads/images/336884306/rectangle_large_type_2_7fb993dda2fac515b5666038b93f2667.png?fit=bounds&quality=85&width=1280",
+      "site": "note article",
+      "kind": "PR"
+    },
+    {
+      "title": "AIとのチャットで、架空のボトルに30秒CM｜Renoise MCP",
+      "description": "Renoise MCPを通じて、架空の保温ボトル「YOIN」の30秒CMを制作した体験レポート。",
+      "body": "商品・人物・ポスターの画像を先に用意し、チャットで動画を生成。冬の朝を舞台に、ポスターと音の仕上げまで紹介しました。",
+      "url": "https://note.com/green_donguri/n/n5541df7463dc",
+      "image": "https://assets.st-note.com/production/uploads/images/333031039/rectangle_large_type_2_1c11f672811902472cad73819ca2d9ab.png?fit=bounds&quality=85&width=1280",
+      "site": "note article",
+      "kind": "PR"
+    },
+    {
       "title": "家でアニメを見ながら歩くのは快適。足りないのは、うちの部屋の広さ",
       "description": "WalkingPad MX10を自宅に設置し、アニメを見ながら歩いた実機レビュー。",
       "body": "休日の動画鑑賞を歩く時間に重ね、設置場所、重さ、移動のしやすさなど、使って分かった点を紹介しました。",
