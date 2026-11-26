@@ -22,6 +22,9 @@ for (const group of groups) {
     continue;
   }
 
+  let previousPublishedOn;
+  let foundMagazine = false;
+
   items.forEach((item, index) => {
     const label = `${group}[${index}]`;
     if (!item || typeof item !== 'object' || Array.isArray(item)) {
@@ -37,6 +40,29 @@ for (const group of groups) {
 
     if (group === 'pr' && item.kind !== 'PR') {
       errors.push(`${label}.kind: PR記事は "PR" にしてください`);
+    }
+
+    if (group === 'pr' && item.site === 'note magazine') {
+      foundMagazine = true;
+    }
+
+    if (group === 'pr' && item.site === 'note article') {
+      if (foundMagazine) {
+        errors.push(`${label}: PR記事はマガジンより前に置いてください`);
+      }
+
+      const publishedOn = item.published_on;
+      if (typeof publishedOn !== 'string' ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(publishedOn) ||
+          Number.isNaN(Date.parse(publishedOn)) ||
+          new Date(publishedOn).toISOString().slice(0, 10) !== publishedOn) {
+        errors.push(`${label}.published_on: 実在する日付をYYYY-MM-DDで指定してください`);
+      } else {
+        if (previousPublishedOn && publishedOn > previousPublishedOn) {
+          errors.push(`${label}.published_on: PR記事は公開日の新しい順に並べてください`);
+        }
+        previousPublishedOn = publishedOn;
+      }
     }
 
     if (typeof item.url === 'string' && item.url.trim()) {

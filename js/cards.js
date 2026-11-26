@@ -69,6 +69,13 @@
       '<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
       '<path d="M14 3h7v7"/><path d="M21 3 10 14"/><path d="M21 14v7H3V3h7"/></svg>' +
       'note.com';
+    if (item.site === 'note article' && item.published_on) {
+      const publishedOn = document.createElement('time');
+      publishedOn.dateTime = item.published_on;
+      publishedOn.textContent = item.published_on.replace(/-/g, '.');
+      meta.appendChild(document.createTextNode(' · '));
+      meta.appendChild(publishedOn);
+    }
     cardBody.appendChild(meta);
 
     card.appendChild(thumb);
